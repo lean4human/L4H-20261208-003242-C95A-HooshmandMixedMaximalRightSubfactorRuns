@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-003242-C95A-HooshmandMixedMaximalRightSubfactorRuns",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Find an infinite group $G$ and a nonempty subset $A\\subseteq G$ for which some runs of the right subfactor algorithm are finite and some are infinite. In the stronger version, require that some infinite run for the same $G$ and $A$ be maximal.\n\nChoose $g_0\\in G$ arbitrarily. At each later step choose $g_j\\notin\\bigcup_{i<j}(A^{-1}A)g_i$. A finite run stops at the first index $N\\ge 0$ such that $\\bigcup_{i=0}^{N}(A^{-1}A)g_i=G$. An infinite run continues at every finite step and is maximal if $\\bigcup_{i\\ge 0}(A^{-1}A)g_i=G$. The Lean target states the stronger version, which also gives an infinite run for the first version.",
+          "title": "Hooshmand’s Problem 2.14(b) on finite and infinite maximal right subfactor runs",
+          "value": "This asks whether greedy choices for a single subset can yield maximal right subfactors of finite and countably infinite cardinality."
+        },
+        "zh": {
+          "statement": "求一个无限群 $G$ 和一个非空子集 $A\\subseteq G$，使右子因子算法对这个 $A$ 既有有限运行，也有无限运行。原题括号中的较强版本进一步要求同一对 $G,A$ 存在一次极大的无限运行。\n\n首项 $g_0\\in G$ 任取。之后每一步选取 $g_j\\notin\\bigcup_{i<j}(A^{-1}A)g_i$。有限运行在首次满足 $\\bigcup_{i=0}^{N}(A^{-1}A)g_i=G$ 的指标 $N\\ge 0$ 停止。无限运行在每个有限步骤后都能继续，当 $\\bigcup_{i\\ge 0}(A^{-1}A)g_i=G$ 时称为极大。Lean 目标采用较强版本，其中的无限运行也满足第一种问法。",
+          "title": "Hooshmand 问题 2.14(b)：同一子集的有限与无限极大右子因子算法运行",
+          "value": "本题问同一子集的不同贪心选择能否产生基数分别为有限和可数无限的极大右子因子。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohammad Hadi Hooshmand"
+        ],
+        "locator": "arXiv:2604.08724v1, §2.2, Problem 2.14(b), p. 13. The RSFA is defined on pp. 11–12.",
+        "path": "README.md",
+        "prior_credit": "Mohammad Hadi Hooshmand poses Problem 2.14(b) and proves the difference-set realization in Proposition 2.3 of the same preprint. The answer follows by applying that proposition in an uncountable group with forbidden differences consisting of the nonidentity elements of an infinite cyclic subgroup and one involution in another factor. The trureturing contributors later supplied a Lean construction in a countably infinite group, cited below.",
+        "revision": "c950c82ebf5fc47e91e0127cb8de5d75474eb2f6",
+        "sha256": "431663c693aad7385651fb16234b50205d59c003235fd59791a6b44fafa79c04"
+      },
+      "state": "preparing",
+      "target_digest": "e6722aa2e5779ea86a9be08a0a35d006d78d49ac4bf929565dc5c340cc50c6dd"
+    }
+  }
 }
