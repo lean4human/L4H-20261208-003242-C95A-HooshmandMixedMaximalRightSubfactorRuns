@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty A would give only empty translates and could never cover a group, whose identity is always present.",
+      "clause": "shared-group-and-subset",
+      "conclusion": "The finite and infinite witnesses live in the single group and use translates of the same A inverse times A.",
+      "definitions": "The typeclass Group supplies the product and inverse in the paper's left difference set.",
+      "dependencies": "The shared witnesses occur in Problem 2.14(b) and the conjunction of the frozen Lean proposition.",
+      "hypotheses": "The problem explicitly requires an infinite group and a subset. Nonemptiness follows from a covering run and is recorded explicitly.",
+      "nonvacuity": "In the fixed construction the group is infinite and the subset contains the origin of the two rational sheets.",
+      "quantifiers": "The existential group type and group instance bind both run witnesses, and both use the same existential A.",
+      "scope_and_credit": "The group and subset are existential as posed by Hooshmand. The fixed trureturing result chooses a specific countable group.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the earlier-index quantification is vacuous, exactly allowing an arbitrary initial element.",
+      "clause": "legal-choices",
+      "conclusion": "Both witnesses are legal under the union version of the right subfactor algorithm in Section 2.2.",
+      "definitions": "Avoiding the union is equivalent to avoidance of each earlier translate of the left difference set D = A inverse times A.",
+      "dependencies": "The union-version rule in Section 2.2 gives the inequality tested in Greedy, with the same order of multiplication.",
+      "hypotheses": "The finite and infinite domains carry the usual strict order, and the same subset A determines each translate.",
+      "nonvacuity": "Since the identity belongs to the difference set, avoidance of each earlier translate also rules out repeated choices.",
+      "quantifiers": "For every pair of indices with i strictly earlier than j, the j-th choice avoids the right translate from i.",
+      "scope_and_credit": "The clause uses Hooshmand's right-sided algorithm for arbitrary groups, including the countable example in the fixed proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For N = 0 no smaller prefix needs testing and the one available choice itself covers the group.",
+      "clause": "finite-first-cover",
+      "conclusion": "The finite witness terminates at exactly N, where its full union of right translates covers G and its image is a maximal right subfactor.",
+      "definitions": "Covers is pointwise membership in the union of translates. The explicit condition on smaller n gives the first index of coverage.",
+      "dependencies": "The stopping rule in Section 2.2 gives the first cover and Lemma 2.9 identifies the finite maximal image.",
+      "hypotheses": "The finite run is legal on the same subset, and N may be any natural number including zero.",
+      "nonvacuity": "The fixed construction has two legal choices and first covers at N = 1, so it supplies the required finite maximal run.",
+      "quantifiers": "There exist a natural index N and N plus one legal choices. Every group element is covered by some choice and each earlier prefix misses some element.",
+      "scope_and_credit": "Hooshmand's problem leaves N free. The trureturing proof supplies one admissible value and suffices for existence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The next legal term witnesses noncoverage of each finite prefix. Dropping the first term leaves an ordinary infinite run whose full union misses that first term by symmetry.",
+      "clause": "infinite-maximal-cover",
+      "conclusion": "The natural-number sequence gives a maximal infinite run and automatically also supplies an infinite run for the ordinary version.",
+      "definitions": "InfiniteRun combines Greedy with a missed point for every finite prefix. Covers adds the paper's maximality condition.",
+      "dependencies": "The maximality criterion on page 12 and Lemma 2.9 govern this clause. The fixed upstream result verifies the greedy rule, noncovering prefixes and cover separately.",
+      "hypotheses": "The infinite witness uses the same A and group as the finite witness, and all finite stages obey the legal choice rule.",
+      "nonvacuity": "Each selected term is distinct because the difference set contains the identity. Full coverage holds only after the infinite sequence is considered.",
+      "quantifiers": "There exists a natural-number-indexed run. For each finite prefix some element is missed, and every element belongs to a translate from some term of the full run.",
+      "scope_and_credit": "The parenthetical version of Hooshmand's 2.14(b) is proved by the countably infinite witness in the fixed trureturing theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "013ab597748f8607efed3918fe28c9b3faa3529494ae6ceb32605b944f8e415c",
+  "repository": "lean4human/L4H-20261208-003242-C95A-HooshmandMixedMaximalRightSubfactorRuns",
+  "reviewer_operation": "site-review--zGMtfxTPTK9_iEQIiOdGbJBPgv6aZcDsFbxx1oqvno",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English and Chinese statements faithfully record both wordings of Problem 2.14(b). The shared existential group and subset, arbitrary initial choice, avoidance, finite first cover, infinite finite-prefix failure and maximal full cover account for every requirement in Section 2.2. The parenthetical assertion implies the first wording. The paper's Proposition 2.3 also gives a written derivation by realizing the nonzero elements of a countable cyclic subgroup together with a separate involution as the forbidden differences in an uncountable group. The origin and involution first cover after two choices, and enumeration of the subgroup gives the maximal infinite run. The fixed upstream Lean result instead gives a direct countable witness and is locally checked against the exact target.",
+  "source_digest": "431663c693aad7385651fb16234b50205d59c003235fd59791a6b44fafa79c04",
+  "target_id": "proposition"
+}
