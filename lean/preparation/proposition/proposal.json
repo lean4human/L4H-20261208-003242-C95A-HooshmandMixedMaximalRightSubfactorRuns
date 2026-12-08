@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The group is infinite, the subset is nonempty, and both existentially quantified runs use that same group and subset.",
+      "id": "shared-group-and-subset",
+      "lean_fragment": "Infinite G ∧\n    ∃ A : Set G, A.Nonempty ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At each later step choose $g_j\\notin\\bigcup_{i<j}(A^{-1}A)g_i$.",
+      "id": "legal-choices",
+      "lean_fragment": "∀ ⦃i j : ι⦄, i < j → run j ∉ (A⁻¹ * A) * {run i}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A finite run stops at the first index $N\\ge 0$ such that $\\bigcup_{i=0}^{N}(A^{-1}A)g_i=G$.",
+      "id": "finite-first-cover",
+      "lean_fragment": "HooshmandProblem214b.Greedy A run ∧ HooshmandProblem214b.Covers A run ∧\n    ∀ n : Fin (N + 1), n.val < N",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An infinite run continues at every finite step and is maximal if $\\bigcup_{i\\ge 0}(A^{-1}A)g_i=G$.",
+      "id": "infinite-maximal-cover",
+      "lean_fragment": "HooshmandProblem214b.InfiniteRun A infiniteRun ∧\n        HooshmandProblem214b.Covers A infiniteRun",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-c950c82ebf5fc47e91e0127cb8de5d75474eb2f6",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement records an actual finite first-covering run and an actual infinite covering run for the same subset. The infinite covering run also supplies the infinite run in the first wording of the question.",
+      "credit": "Mohammad Hadi Hooshmand posed the question in Problem 2.14(b) and proved the difference-set realization in Proposition 2.3. The trureturing contributors supply an explicit countable-group construction, in a separate formal proof.",
+      "motivation": "The right subfactor algorithm depends on its choices. Problem 2.14(b) asks whether the cardinality of the resulting maximal right subfactor can vary from finite to countably infinite while the ambient group and subset stay fixed.",
+      "statement": "Find an infinite group $G$ and a nonempty subset $A\\subseteq G$ for which some runs of the right subfactor algorithm are finite and some are infinite. In the stronger version, require that some infinite run for the same $G$ and $A$ be maximal.\n\nChoose $g_0\\in G$ arbitrarily. At each later step choose $g_j\\notin\\bigcup_{i<j}(A^{-1}A)g_i$. A finite run stops at the first index $N\\ge 0$ such that $\\bigcup_{i=0}^{N}(A^{-1}A)g_i=G$. An infinite run continues at every finite step and is maximal if $\\bigcup_{i\\ge 0}(A^{-1}A)g_i=G$. The Lean target states the stronger version, which also gives an infinite run for the first version.",
+      "title": "Hooshmand’s Problem 2.14(b) on finite and infinite maximal right subfactor runs"
+    },
+    "zh": {
+      "contribution": "形式化记录一次在有限指标首次覆盖的运行和一次完整并集覆盖全群的自然数索引运行。两次运行共用同一子集，无限见证也回答原文括号前的问法。",
+      "credit": "Mohammad Hadi Hooshmand 提出问题 2.14(b)，并在命题 2.3 证明实现指定禁差集的结论。trureturing 贡献者另在可数无限群中给出了完整的 Lean 构造。",
+      "motivation": "右子因子算法每步都有选择。原文第 2.14(b) 问同一无限群和同一子集的不同选择，能否产生一个有限的极大右子因子和一个可数无限的极大右子因子。",
+      "statement": "求一个无限群 $G$ 和一个非空子集 $A\\subseteq G$，使右子因子算法对这个 $A$ 既有有限运行，也有无限运行。原题括号中的较强版本进一步要求同一对 $G,A$ 存在一次极大的无限运行。\n\n首项 $g_0\\in G$ 任取。之后每一步选取 $g_j\\notin\\bigcup_{i<j}(A^{-1}A)g_i$。有限运行在首次满足 $\\bigcup_{i=0}^{N}(A^{-1}A)g_i=G$ 的指标 $N\\ge 0$ 停止。无限运行在每个有限步骤后都能继续，当 $\\bigcup_{i\\ge 0}(A^{-1}A)g_i=G$ 时称为极大。Lean 目标采用较强版本，其中的无限运行也满足第一种问法。",
+      "title": "Hooshmand 问题 2.14(b)：同一子集的有限与无限极大右子因子算法运行"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-003242-C95A-HooshmandMixedMaximalRightSubfactorRuns",
+  "review_scope": {
+    "boundary_cases": "Index zero is allowed and represents an immediate stop after choosing the initial element. Infinite maximality concerns the union over all indices, even though each finite prefix leaves some element uncovered.",
+    "correspondence": {
+      "conclusion": "There is a finite legal run that covers at its first stopping index and an infinite legal run with full cover, for the same group and subset.",
+      "correspondence": "Finite runs are indexed by Fin (N + 1) and infinite runs by the natural numbers. Pointwise set multiplication puts the translate on the right, as in the paper.",
+      "definitions": "Section 2.2 uses arbitrary first choice and subsequent avoidance of all earlier right translates of the left difference set. Maximality is cover by the union of all translates.",
+      "hypotheses": "The witnesses use one infinite group, one group structure and one nonempty subset. The finite covering condition itself forces the subset to be nonempty.",
+      "reviewer": "site-review--zGMtfxTPTK9_iEQIiOdGbJBPgv6aZcDsFbxx1oqvno",
+      "scope": "This is the existential 2.14(b) in its parenthetical maximal version, which implies the ordinary version. The adjacent questions concerning all runs or the full length spectrum use different quantifiers.",
+      "source_statement": "The frozen manuscript gives both versions of Problem 2.14(b) on page 13 of arXiv:2604.08724v1. The parenthetical version requires the infinite run also to be maximal."
+    },
+    "dependencies": "The original algorithm is defined in Section 2.2 and Lemma 2.9 identifies maximal runs with countable right subfactors. Proposition 2.3 gives the stated paper-based derivation, and the fixed D5 result provides a direct Lean construction.",
+    "domains": "The target quantifies over a group without a countability hypothesis, and the concrete countable group fits the Lean universe used here.",
+    "nonvacuity": "The finite run has at least one entry and the subset contains an element. The identity is a left difference, so successive legal choices are distinct.",
+    "preparer": "site-publication-c950c82ebf5fc47e91e0127cb8de5d75474eb2f6",
+    "reviewer": "site-review--zGMtfxTPTK9_iEQIiOdGbJBPgv6aZcDsFbxx1oqvno",
+    "source_sha256": "431663c693aad7385651fb16234b50205d59c003235fd59791a6b44fafa79c04",
+    "target_digest": "e6722aa2e5779ea86a9be08a0a35d006d78d49ac4bf929565dc5c340cc50c6dd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohammad Hadi Hooshmand"
+    ],
+    "locator": "arXiv:2604.08724v1, §2.2, Problem 2.14(b), p. 13. The RSFA is defined on pp. 11–12.",
+    "path": "README.md",
+    "prior_credit": "Mohammad Hadi Hooshmand poses Problem 2.14(b) and proves the difference-set realization in Proposition 2.3 of the same preprint. The answer follows by applying that proposition in an uncountable group with forbidden differences consisting of the nonidentity elements of an infinite cyclic subgroup and one involution in another factor. The trureturing contributors later supplied a Lean construction in a countably infinite group, cited below.",
+    "revision": "c950c82ebf5fc47e91e0127cb8de5d75474eb2f6",
+    "sha256": "431663c693aad7385651fb16234b50205d59c003235fd59791a6b44fafa79c04"
+  },
+  "source_digest": "431663c693aad7385651fb16234b50205d59c003235fd59791a6b44fafa79c04",
+  "sources": {
+    "README.md": {
+      "sha256": "431663c693aad7385651fb16234b50205d59c003235fd59791a6b44fafa79c04"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Pointwise.Set.Basic\nimport Mathlib.Basic.Finite.Defs\n\nopen scoped Pointwise\n\n/-- Every new choice avoids the right translates from all earlier choices. -/\ndef HooshmandProblem214b.Greedy {G : Type*} [Group G] {ι : Type*} [LT ι]\n    (A : Set G) (run : ι → G) : Prop :=\n  ∀ ⦃i j : ι⦄, i < j → run j ∉ (A⁻¹ * A) * {run i}\n\n/-- The right translates of the left difference set by the choices cover the group. -/\ndef HooshmandProblem214b.Covers {G : Type*} [Group G] {ι : Type*}\n    (A : Set G) (run : ι → G) : Prop :=\n  ∀ x : G, ∃ i : ι, x ∈ (A⁻¹ * A) * {run i}\n\n/-- The finite run stops at its first covering index, counting from zero. -/\ndef HooshmandProblem214b.FiniteRun {G : Type*} [Group G]\n    (A : Set G) (N : ℕ) (run : Fin (N + 1) → G) : Prop :=\n  HooshmandProblem214b.Greedy A run ∧ HooshmandProblem214b.Covers A run ∧\n    ∀ n : Fin (N + 1), n.val < N →\n      ∃ x : G, ∀ i ≤ n, x ∉ (A⁻¹ * A) * {run i}\n\n/-- An infinite run is legal and no finite prefix covers the group. -/\ndef HooshmandProblem214b.InfiniteRun {G : Type*} [Group G]\n    (A : Set G) (run : ℕ → G) : Prop :=\n  HooshmandProblem214b.Greedy A run ∧\n    ∀ n : ℕ, ∃ x : G, ∀ i ≤ n, x ∉ (A⁻¹ * A) * {run i}\n\n/-- Hooshmand, Problem 2.14(b). The covering infinite run also answers the ordinary\ninfinite-run version of the question. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (G : Type), Exists (fun [_groupInstance : Group G] =>\n    Infinite G ∧\n    ∃ A : Set G, A.Nonempty ∧\n      (∃ N : ℕ, ∃ finiteRun : Fin (N + 1) → G,\n        HooshmandProblem214b.FiniteRun A N finiteRun) ∧\n      (∃ infiniteRun : ℕ → G,\n        HooshmandProblem214b.InfiniteRun A infiniteRun ∧\n        HooshmandProblem214b.Covers A infiniteRun))\n",
+    "state": "preparing",
+    "target_digest": "e6722aa2e5779ea86a9be08a0a35d006d78d49ac4bf929565dc5c340cc50c6dd"
+  },
+  "target_id": "proposition"
+}
