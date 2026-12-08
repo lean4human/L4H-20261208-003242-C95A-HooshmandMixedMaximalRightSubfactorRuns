@@ -24,6 +24,30 @@
           "value": "本题问同一子集的不同贪心选择能否产生基数分别为有限和可数无限的极大右子因子。"
         }
       },
+      "review": {
+        "boundary_cases": "Index zero is allowed and represents an immediate stop after choosing the initial element. Infinite maximality concerns the union over all indices, even though each finite prefix leaves some element uncovered.",
+        "correspondence": {
+          "conclusion": "There is a finite legal run that covers at its first stopping index and an infinite legal run with full cover, for the same group and subset.",
+          "correspondence": "Finite runs are indexed by Fin (N + 1) and infinite runs by the natural numbers. Pointwise set multiplication puts the translate on the right, as in the paper.",
+          "definitions": "Section 2.2 uses arbitrary first choice and subsequent avoidance of all earlier right translates of the left difference set. Maximality is cover by the union of all translates.",
+          "hypotheses": "The witnesses use one infinite group, one group structure and one nonempty subset. The finite covering condition itself forces the subset to be nonempty.",
+          "reviewer": "site-review--zGMtfxTPTK9_iEQIiOdGbJBPgv6aZcDsFbxx1oqvno",
+          "scope": "This is the existential 2.14(b) in its parenthetical maximal version, which implies the ordinary version. The adjacent questions concerning all runs or the full length spectrum use different quantifiers.",
+          "source_statement": "The frozen manuscript gives both versions of Problem 2.14(b) on page 13 of arXiv:2604.08724v1. The parenthetical version requires the infinite run also to be maximal."
+        },
+        "dependencies": "The original algorithm is defined in Section 2.2 and Lemma 2.9 identifies maximal runs with countable right subfactors. Proposition 2.3 gives the stated paper-based derivation, and the fixed D5 result provides a direct Lean construction.",
+        "domains": "The target quantifies over a group without a countability hypothesis, and the concrete countable group fits the Lean universe used here.",
+        "evidence": {
+          "audit_sha256": "dc2213026c6e129c949e41d59656e9c08b64ca05779207217ad8876dbc72689e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "013ab597748f8607efed3918fe28c9b3faa3529494ae6ceb32605b944f8e415c"
+        },
+        "nonvacuity": "The finite run has at least one entry and the subset contains an element. The identity is a left difference, so successive legal choices are distinct.",
+        "preparer": "site-publication-c950c82ebf5fc47e91e0127cb8de5d75474eb2f6",
+        "reviewer": "site-review--zGMtfxTPTK9_iEQIiOdGbJBPgv6aZcDsFbxx1oqvno",
+        "source_sha256": "431663c693aad7385651fb16234b50205d59c003235fd59791a6b44fafa79c04",
+        "target_digest": "e6722aa2e5779ea86a9be08a0a35d006d78d49ac4bf929565dc5c340cc50c6dd"
+      },
       "source": {
         "authors": [
           "Mohammad Hadi Hooshmand"
@@ -34,7 +58,7 @@
         "revision": "c950c82ebf5fc47e91e0127cb8de5d75474eb2f6",
         "sha256": "431663c693aad7385651fb16234b50205d59c003235fd59791a6b44fafa79c04"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e6722aa2e5779ea86a9be08a0a35d006d78d49ac4bf929565dc5c340cc50c6dd"
     }
   }
